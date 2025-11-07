@@ -11,7 +11,7 @@ class Item(models.Model):
     
     name = models.CharField(max_length=200)
     group = models.CharField(max_length=20, choices=GROUP_CHOICES)
-    aggregate_score = models.DecimalField(max_digits=3, decimal_places=2, default=0.00)
+    aggregate_score = models.DecimalField(max_digits=3, decimal_places=2, default=0.00, validators=[MinValueValidator(0.0), MaxValueValidator(5.0)])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
@@ -24,8 +24,8 @@ class Item(models.Model):
 class Movie(models.Model):
     title = models.CharField(max_length=300)
     year = models.IntegerField(null=True, blank=True)
-    your_rating = models.DecimalField(max_digits=3, decimal_places=2, validators=[MinValueValidator(0.0), MaxValueValidator(5.0)])  # 0.00 to 5.00
-    tmdb_id = models.IntegerField(unique=True, null=True, blank=True)  # Optional TMDB reference
+    your_rating = models.DecimalField(max_digits=3, decimal_places=2, validators=[MinValueValidator(0.0), MaxValueValidator(5.0)]) 
+    tmdb_id = models.IntegerField(unique=True, null=True, blank=True) 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     

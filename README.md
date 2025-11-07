@@ -372,6 +372,7 @@ Possible additions:
 - Charts and visualizations of your ratings
 - Movie recommendations based on high-scoring people
 - PostgreSQL for production deployment
+- No tests were done. Addition of testing would be pertinent.
 
 ## Troubleshooting
 
