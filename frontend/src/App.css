@@ -1,0 +1,514 @@
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  background: #f5f5f5;
+}
+
+.App {
+  min-height: 100vh;
+  width: 100%;
+}
+
+header {
+  background: #1a1a1a;
+  color: white;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid transparent;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+nav button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+nav button.active {
+  background: white;
+  color: #1a1a1a;
+  border-color: white;
+}
+
+main {
+  max-width: 1400px;  
+  margin: 2rem auto;
+  padding: 0 2rem;
+  width: 100%;  
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+  padding: 0.75rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Items Grid */
+.items-grid,
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));  
+  gap: 1.5rem;
+}
+
+.item-card,
+.movie-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.item-card:hover,
+.movie-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.item-card h3,
+.movie-card h3 {
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.role,
+.year {
+  color: #1a1a1a;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.score,
+.rating {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #f59e0b;
+  margin: 0.5rem 0;
+}
+
+.date {
+  color: #999;
+  font-size: 0.875rem;
+}
+
+/* Movie Search */
+.search-form {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.search-form button {
+  padding: 1rem 2rem;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.search-form button:hover:not(:disabled) {
+  background: #1a1a1a;
+}
+
+.search-form button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.message {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  background: #d1fae5;
+  color: #065f46;
+  font-weight: 500;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.result-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.result-card:hover {
+  border-color: #1a1a1a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.result-card h4 {
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.overview {
+  color: #666;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.movie-details {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.movie-details h3 {
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.details-section {
+  margin: 1.5rem 0;
+}
+
+.details-section h4 {
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+}
+
+.details-section p {
+  color: #666;
+}
+
+.rating-input {
+  margin: 2rem 0;
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.rating-input label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+}
+
+.rating-input input {
+  padding: 0.5rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 80px;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.actions button {
+  flex: 1;
+  padding: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.actions button:first-child {
+  background: #1a1a1a;
+  color: white;
+}
+
+.actions button:first-child:hover:not(:disabled) {
+  background: #1a1a1a;
+}
+
+.actions button:first-child:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.actions button:last-child {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.actions button:last-child:hover {
+  background: #d1d5db;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* Requirements Tab Styles */
+.requirements {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.description {
+  color: #666;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: #f0f9ff;
+  border-left: 4px solid #1a1a1a;
+  border-radius: 4px;
+}
+
+.requirements-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.requirements-actions button {
+  flex: 1;
+  padding: 1rem;
+  border: 2px solid #1a1a1a;
+  background: white;
+  color: #1a1a1a;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.requirements-actions button:hover {
+  background: #1a1a1a;
+  color: white;
+}
+
+.requirements-actions button.active {
+  background: #1a1a1a;
+  color: white;
+}
+
+/* Table Styles */
+.items-table {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f9fafb;
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  font-weight: 600;
+  color: #374151;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.action-buttons button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.action-buttons button:first-child {
+  background: #3b82f6;
+  color: white;
+}
+
+.action-buttons button:nth-child(2) {
+  background: #f59e0b;
+  color: white;
+}
+
+.action-buttons button.delete {
+  background: #ef4444;
+  color: white;
+}
+
+.action-buttons button:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+/* Detail Card */
+.item-detail {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.detail-card {
+  background: #f9fafb;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.detail-card p {
+  margin: 0.75rem 0;
+  color: #374151;
+}
+
+.detail-card strong {
+  color: #1a1a1a;
+  margin-right: 0.5rem;
+}
+
+/* Form Styles */
+.item-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #1a1a1a;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.form-actions button[type="submit"] {
+  background: #1a1a1a;
+  color: white;
+}
+
+.form-actions button[type="submit"]:hover:not(:disabled) {
+  background: #1a1a1a;
+}
+
+.form-actions button[type="submit"]:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.form-actions button[type="button"] {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.form-actions button[type="button"]:hover {
+  background: #d1d5db;
+}
